@@ -1,0 +1,134 @@
+---
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+import { site } from '../config/site';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = t(locale);
+const booking = text.booking;
+const calLink = site.calLink;
+---
+
+<section class="py-stack-xl relative overflow-hidden" id="agenda">
+  <div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-secondary bg-glow rounded-full"></div>
+  <div class="absolute top-0 left-0 w-1/3 h-1/3 bg-primary bg-glow rounded-full"></div>
+
+  <div class="px-margin-mobile md:px-margin-desktop max-w-5xl mx-auto relative z-10">
+    <div class="glass-card p-stack-lg md:p-stack-xl rounded-[2rem] border-white/10 shadow-2xl">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">{booking.title}</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-stack-sm">{booking.description}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-sm mt-stack-lg">
+        {booking.steps.map((step, i) => (
+          <div class="flex items-start gap-3 glass-card rounded-xl p-stack-sm">
+            <span class="flex-none w-7 h-7 rounded-full bg-primary/20 text-primary font-label-md text-label-md flex items-center justify-center">{i + 1}</span>
+            <p class="font-body-md text-body-md text-on-surface-variant">{step}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-center font-label-sm text-label-sm text-on-surface-variant mt-stack-md max-w-2xl mx-auto">{booking.filterNote}</p>
+
+      <div id="cal-inline" class="mt-stack-lg min-h-[640px] rounded-2xl overflow-hidden bg-surface-container-lowest/50 border border-white/5"></div>
+
+      <noscript>
+        <p class="text-center mt-stack-md">
+          <a class="text-primary underline" href={`https://cal.com/${calLink}`}>{booking.cta}</a>
+        </p>
+      </noscript>
+
+      <p class="text-center font-label-sm text-label-sm text-on-surface-variant opacity-70 mt-stack-sm">
+        {booking.fallback}
+        <a class="text-primary hover:underline" href={`https://cal.com/${calLink}`} target="_blank" rel="noopener noreferrer">cal.com/{calLink}</a>
+      </p>
+
+      <div class="mt-stack-lg pt-stack-md border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-stack-sm">
+        <p class="font-label-sm text-label-sm text-on-surface-variant text-center md:text-left max-w-xl">{booking.micro}</p>
+        <div class="flex items-center gap-stack-md">
+          <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href={`mailto:${site.email}`}>{booking.emailPrompt} {site.email}</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ calLink }}>
+  const target = document.getElementById('cal-inline');
+
+  if (target) {
+    const loadCalendar = () => {
+      (function (C, A, L) {
+        let p = function (a, ar) {
+          a.q.push(ar);
+        };
+        let d = C.document;
+        C.Cal = C.Cal || function () {
+          let cal = C.Cal;
+          let ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            d.head.appendChild(d.createElement('script')).src = A;
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            const api = function () {
+              p(api, arguments);
+            };
+            const namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === 'string') {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              p(cal.ns[namespace], ar);
+              p(cal, ['initNamespace', namespace]);
+            } else {
+              p(cal, ar);
+            }
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, 'https://app.cal.com/embed/embed.js', 'init');
+
+      const Cal = window.Cal;
+      Cal('init', 'discovery', { origin: 'https://app.cal.com' });
+      Cal.ns.discovery('inline', {
+        elementOrSelector: '#cal-inline',
+        calLink,
+        config: { layout: 'month_view', theme: 'dark' },
+      });
+      Cal.ns.discovery('ui', { theme: 'dark', layout: 'month_view' });
+      Cal.ns.discovery('on', {
+        action: 'bookingSuccessful',
+        callback: () => {
+          if (window.plausible) {
+            window.plausible('Booking Completed');
+          }
+          if (window.gtag) {
+            window.gtag('event', 'booking_completed');
+          }
+        },
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadCalendar();
+        }
+      }, { rootMargin: '200px' });
+      observer.observe(target);
+    } else {
+      loadCalendar();
+    }
+  }
+</script>

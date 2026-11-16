@@ -1,0 +1,19 @@
+---
+export interface Props {
+  label: string;
+  variant?: 'primary' | 'ghost';
+  class?: string;
+}
+
+const { label, variant = 'primary', class: className = '' } = Astro.props;
+
+const base = 'inline-flex items-center justify-center gap-2 px-stack-lg py-4 rounded-lg font-label-md text-label-md transition-all active:scale-95';
+const styles = variant === 'primary'
+  ? 'bg-gradient-to-r from-primary to-secondary text-on-primary hover:shadow-[0_0_20px_rgba(208,188,255,0.4)]'
+  : 'border border-outline/30 hover:bg-white/5';
+---
+
+<a href="#agenda" class:list={[base, styles, className]} data-cta="book" aria-label={label}>
+  <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+  {label}
+</a>

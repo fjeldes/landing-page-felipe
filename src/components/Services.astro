@@ -1,0 +1,46 @@
+---
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = t(locale);
+const services = text.services;
+---
+
+<section class="py-stack-xl px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="services">
+  <div class="max-w-2xl mb-stack-lg">
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">{services.title}</h2>
+    <p class="text-on-surface-variant font-body-lg text-body-lg mt-stack-sm">{services.subtitle}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    {services.items.map((item, i) => (
+      <article class:list={['glass-card rounded-3xl p-stack-md flex flex-col gap-stack-sm', i === 0 ? 'border-primary/30' : 'border-white/5']}>
+        <span class="material-symbols-outlined text-primary text-[36px]">{item.icon}</span>
+        <h3 class="font-headline-md text-headline-md">{item.title}</h3>
+        <div class="space-y-2">
+          <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">{services.labels.for}</p>
+          <p class="font-body-md text-body-md text-on-surface-variant">{item.forText}</p>
+        </div>
+        <div class="space-y-2">
+          <p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">{services.labels.includes}</p>
+          <p class="font-body-md text-body-md text-on-surface-variant">{item.includesText}</p>
+        </div>
+        <div class="mt-auto pt-stack-sm border-t border-white/5">
+          <p class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest">{services.labels.outcome}</p>
+          <p class="font-body-md text-body-md text-on-surface mt-1">{item.outcomeText}</p>
+          <a href="#agenda" class="inline-flex items-center gap-2 mt-stack-sm font-label-md text-label-md text-primary hover:gap-3 transition-all" data-cta="book" data-service={item.title}>
+            {item.cta}
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="text-center text-on-surface-variant font-body-md text-body-md mt-stack-lg">{services.footnote}</p>
+</section>

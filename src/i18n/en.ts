@@ -1,23 +1,119 @@
 export const en = {
+  meta: {
+    title: "Felipe Jeldes | Software Consultant — Web, E-commerce & MVPs",
+    description: "Full-stack consultant with 7+ years helping companies ship and scale digital products. Web, e-commerce, MVPs, and performance optimization. Book a 30-minute discovery call.",
+  },
   header: {
-    home: "Home",
-    experience: "Experience",
-    projects: "Projects",
-    skills: "Skills",
-    contact: "Contact",
+    services: "Services",
+    results: "Results",
+    about: "About",
+    booking: "Book a call",
+    cta: "Book 30 min",
   },
   hero: {
-    badge: "FULL STACK ENGINEER v7.0+",
-    greeting: "Hello, I'm",
-    name: "Felipe Jeldes",
-    description: "Full Stack Software Engineer with over 7 years of experience designing, developing, and scaling modern web and mobile applications. Specialized in building robust architectures using Node.js (NestJS), React, Next.js, and Cloud ecosystems across AWS and GCP. Strong advocate for clean code, system scalability, and technical agility to solve complex business challenges.",
-    reachOut: "REACH OUT",
-    viewWork: "VIEW WORK",
-    status: "CURRENT STATUS",
-    available: "Available for projects",
+    badge: "FULL-STACK CONSULTANT · 7+ YEARS · CHILE / REMOTE",
+    headline: "Software that ships fast, scales clean, and",
+    headlineHighlight: "converts better.",
+    description: "I help companies turn slow systems and raw ideas into digital products that drive revenue. Solid architecture, on-time delivery, and metrics you can defend in the boardroom.",
+    primaryCta: "Book a 30-min Discovery Call",
+    secondaryCta: "See real results",
+    micro: "30 min · Free · Reply within 24 hours",
+    status: "BOOKING OPEN",
+    available: "2 slots this quarter",
+  },
+  trustBar: {
+    items: [
+      { value: "7+", label: "years building software" },
+      { value: "24 h → 25 min", label: "report generation optimization" },
+      { value: "6", label: "microservices in production" },
+      { value: "AWS · GCP", label: "cloud and scalability" },
+    ],
+  },
+  services: {
+    title: "Solutions, not hours of code.",
+    subtitle: "Three ways to work together. All of them end in a measurable outcome, not a report.",
+    labels: {
+      for: "For",
+      includes: "Includes",
+      outcome: "Outcome",
+    },
+    items: [
+      {
+        icon: "storefront",
+        title: "Web & E-commerce that sells",
+        forText: "Companies that need a fast, measurable site ready to scale campaigns.",
+        includesText: "Next.js or Astro, headless CMS, payments (Webpay, Stripe, MercadoPago), technical SEO, and analytics.",
+        outcomeText: "Sites that load in under 2 seconds and turn visits into customers.",
+        cta: "I want to sell more",
+      },
+      {
+        icon: "rocket_launch",
+        title: "MVPs & apps in weeks, not quarters",
+        forText: "Founders and teams that need to validate with real users.",
+        includesText: "One-week scope, React Native/Expo or Next.js, auth, payments, admin panel, and deployment.",
+        outcomeText: "A product in production in 6–10 weeks.",
+        cta: "I want to launch my MVP",
+      },
+      {
+        icon: "speed",
+        title: "Audit & performance optimization",
+        forText: "Products that already sell but are slow, costly, or hard to scale.",
+        includesText: "Architecture review, bottlenecks, cloud costs, CI/CD, and a prioritized action plan.",
+        outcomeText: "Real case: report generation reduced from 24 hours to 25 minutes.",
+        cta: "I want to optimize my product",
+      },
+    ],
+    footnote: "Not a fit for any of these? Write to me and I'll tell you if I can help or point you to someone who can.",
+  },
+  results: {
+    title: "Results you can measure.",
+    subtitle: "Real cases, not portfolio promises.",
+    items: [
+      {
+        tag: "OPTIMIZATION · U-ZAVE",
+        title: "From 24 hours to 25 minutes",
+        description: "Document generation was a daily bottleneck: 24 hours of waiting and blocked teams. I redesigned the pipeline, automated processing, and brought it down to 25 minutes.",
+        metrics: ["98% less time", "25 min per batch", "Zero operational waits"],
+      },
+      {
+        tag: "LOGISTICS · KIPGO",
+        title: "End-to-end logistics MVP",
+        description: "Luggage storage and logistics platform. Cross-platform mobile app and a production backend on GCP.",
+        metrics: ["iOS + Android", "1 codebase", "NestJS backend"],
+      },
+      {
+        tag: "EDTECH · BANDAMI",
+        title: "AI that shortens the path to IELTS",
+        description: "IELTS preparation platform with personalized practice and real-time feedback.",
+        metrics: ["Real-time feedback", "Adaptive paths", "Next.js + Python"],
+      },
+    ],
+  },
+  testimonials: {
+    title: "What clients say",
+    subtitle: "Real words from teams I have worked with.",
+    items: [] as { quote: string; name: string; role: string }[],
+  },
+  booking: {
+    title: "Let's talk about your next move.",
+    description: "Book a 30-minute Discovery Call. We'll review your goal, the current state, and the shortest path to a real outcome.",
+    steps: [
+      "Tell me the context (3 min).",
+      "Review scope and risks (15 min).",
+      "Decide if we move forward (10 min).",
+    ],
+    filterNote: "To make the call useful, I'll ask 4 questions before booking: service, goal, timeline, and budget range.",
+    cta: "Choose a time →",
+    fallback: "If the calendar does not load, book here.",
+    micro: "I don't sell hours. If I'm not the right fit, I'll tell you and point you in the right direction.",
+    emailPrompt: "Prefer to write?",
+  },
+  floatingCta: {
+    label: "Book 30 min · 2 slots open",
   },
   experience: {
-    title: "Professional Orbit",
+    title: "About",
+    subtitle: "7+ years building products for logistics, mining, sustainability, and edtech. I work as a technical partner: I understand the business before writing code.",
     items: [
       {
         period: "2024 — PRESENT",
@@ -109,6 +205,6 @@ export const en = {
     contactInfo: "+56 9 65518164 | fjeldesr@gmail.com | Chile",
   },
   footer: {
-    copyright: "© 2024 FELIPE JELDES. ALL RIGHTS RESERVED.",
+    copyright: "© 2026 FELIPE JELDES. ALL RIGHTS RESERVED.",
   },
 };

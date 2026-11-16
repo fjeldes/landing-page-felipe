@@ -1,0 +1,23 @@
+---
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = t(locale);
+const items = text.trustBar.items;
+---
+
+<section class="border-y border-white/5 bg-surface-container-lowest/40" aria-label={locale === 'es' ? 'Métricas de impacto' : 'Impact metrics'}>
+  <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-2 md:grid-cols-4 divide-x divide-white/5">
+    {items.map(item => (
+      <div class="py-8 px-4 text-center">
+        <p class="font-headline-md text-headline-md text-primary">{item.value}</p>
+        <p class="font-label-sm text-label-sm text-on-surface-variant mt-1">{item.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

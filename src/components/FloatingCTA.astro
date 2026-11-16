@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const cta = t(locale).floatingCta;
+---
+
+<div
+  id="floating-cta"
+  class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 z-30 translate-y-6 opacity-0 pointer-events-none transition-all duration-300"
+  style="padding-bottom: env(safe-area-inset-bottom);"
+>
+  <a
+    href="#agenda"
+    class="flex items-center justify-center gap-2 px-stack-md py-3.5 bg-gradient-to-r from-primary to-secondary text-on-primary rounded-full font-label-md text-label-md shadow-2xl hover:shadow-[0_0_24px_rgba(208,188,255,0.45)] transition-all active:scale-95"
+    data-cta="book"
+  >
+    <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+    {cta.label}
+  </a>
+</div>
+
+<script>
+  const floating = document.getElementById('floating-cta');
+  const booking = document.getElementById('agenda');
+
+  if (floating && booking) {
+    const update = () => {
+      const passedHero = window.scrollY > 560;
+      const rect = booking.getBoundingClientRect();
+      const bookingVisible = rect.top < window.innerHeight * 0.85 && rect.bottom > 0;
+      const show = passedHero && !bookingVisible;
+      floating.classList.toggle('opacity-0', !show);
+      floating.classList.toggle('translate-y-6', !show);
+      floating.classList.toggle('pointer-events-none', !show);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+</script>

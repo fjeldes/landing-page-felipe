@@ -8,35 +8,39 @@ export interface Props {
 
 const { locale } = Astro.props;
 const text = t(locale);
+const header = text.header;
 ---
 
 <nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto">
-  <div class="flex items-center gap-base">
+  <a class="flex items-center gap-base" href="#hero" aria-label="Felipe Jeldes">
     <span class="material-symbols-outlined text-primary">terminal</span>
-    <span class="font-display-xl-mobile text-display-xl-mobile tracking-tighter text-on-surface md:font-display-xl md:text-display-xl">PORTFOLIO</span>
-  </div>
+    <span class="font-headline-md text-headline-md tracking-tight text-on-surface">FELIPE JELDES</span>
+  </a>
   <div class="hidden md:flex items-center gap-stack-md">
-    <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#hero">{text.header.home}</a>
-    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#experience">{text.header.experience}</a>
-    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#projects">{text.header.projects}</a>
-    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#skills">{text.header.skills}</a>
-    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#contact">{text.header.contact}</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#services">{header.services}</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#results">{header.results}</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#experience">{header.about}</a>
+    <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-body-md text-body-md" href="#agenda">{header.booking}</a>
   </div>
   <div class="flex items-center gap-stack-sm">
     <a href={locale === 'en' ? '/es/' : '/'} class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">
       {locale === 'en' ? 'ES' : 'EN'}
     </a>
-    <button id="menu-toggle" class="md:hidden material-symbols-outlined text-on-surface cursor-pointer">menu</button>
+    <a href="#agenda" class="hidden md:inline-flex items-center gap-2 px-stack-sm py-2.5 bg-gradient-to-r from-primary to-secondary text-on-primary rounded-lg font-label-md text-label-md hover:shadow-[0_0_20px_rgba(208,188,255,0.4)] transition-all active:scale-95" data-cta="book">
+      <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+      {header.cta}
+    </a>
+    <button id="menu-toggle" class="md:hidden material-symbols-outlined text-on-surface cursor-pointer" aria-label="Menu">menu</button>
   </div>
 </nav>
 
 <div id="mobile-menu" class="fixed inset-0 z-40 bg-surface/95 backdrop-blur-xl translate-x-full transition-transform duration-300 md:hidden">
   <div class="flex flex-col items-center justify-center h-full gap-stack-lg">
-    <a class="text-2xl font-bold text-primary font-body-md" href="#hero" data-mobile-close>{text.header.home}</a>
-    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#experience" data-mobile-close>{text.header.experience}</a>
-    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#projects" data-mobile-close>{text.header.projects}</a>
-    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#skills" data-mobile-close>{text.header.skills}</a>
-    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#contact" data-mobile-close>{text.header.contact}</a>
+    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#services" data-mobile-close>{header.services}</a>
+    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#results" data-mobile-close>{header.results}</a>
+    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#experience" data-mobile-close>{header.about}</a>
+    <a class="text-2xl font-medium text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#agenda" data-mobile-close>{header.booking}</a>
+    <a class="px-stack-lg py-4 bg-gradient-to-r from-primary to-secondary text-on-primary rounded-lg font-label-md text-label-md" href="#agenda" data-mobile-close>{header.cta}</a>
   </div>
 </div>
 

@@ -1,23 +1,119 @@
 export const es = {
+  meta: {
+    title: "Felipe Jeldes | Consultor de Software — Web, E-commerce y MVPs",
+    description: "Consultor full stack con 7+ años ayudando a empresas a lanzar y escalar productos digitales. Web, e-commerce, MVPs y optimización. Agenda una llamada de 30 minutos.",
+  },
   header: {
-    home: "Inicio",
-    experience: "Experiencia",
-    projects: "Proyectos",
-    skills: "Habilidades",
-    contact: "Contacto",
+    services: "Servicios",
+    results: "Casos",
+    about: "Sobre mí",
+    booking: "Agenda",
+    cta: "Agenda 30 min",
   },
   hero: {
-    badge: "INGENIERO FULL STACK v7.0+",
-    greeting: "Hola, soy",
-    name: "Felipe Jeldes",
-    description: "Ingeniero de Software Full Stack con más de 7 años de experiencia diseñando, desarrollando y escalando aplicaciones web y móviles modernas. Especializado en construir arquitecturas robustas con Node.js (NestJS), React, Next.js y ecosistemas Cloud en AWS y GCP. Defensor del código limpio, la escalabilidad y la agilidad técnica para resolver desafíos complejos de negocio.",
-    reachOut: "CONTACTAR",
-    viewWork: "VER TRABAJO",
-    status: "ESTADO ACTUAL",
-    available: "Disponible para proyectos",
+    badge: "CONSULTOR FULL STACK · 7+ AÑOS · CHILE / REMOTO",
+    headline: "Software que lanza rápido, escala sin fricción y",
+    headlineHighlight: "convierte más.",
+    description: "Ayudo a empresas a convertir ideas y sistemas lentos en productos digitales que generan ingresos. Arquitectura sólida, entrega puntual y métricas que puedes defender en el directorio.",
+    primaryCta: "Agenda tu Discovery Call (30 min)",
+    secondaryCta: "Ver casos reales",
+    micro: "30 min · Sin costo · Respuesta en menos de 24 h",
+    status: "AGENDA ABIERTA",
+    available: "2 cupos este trimestre",
+  },
+  trustBar: {
+    items: [
+      { value: "7+", label: "años construyendo software" },
+      { value: "24 h → 25 min", label: "optimización de reportes" },
+      { value: "6", label: "microservicios en producción" },
+      { value: "AWS · GCP", label: "cloud y escalabilidad" },
+    ],
+  },
+  services: {
+    title: "Soluciones, no horas de código.",
+    subtitle: "Tres formas de trabajar juntos. Todas terminan en un resultado medible, no en un informe.",
+    labels: {
+      for: "Para",
+      includes: "Incluye",
+      outcome: "Resultado",
+    },
+    items: [
+      {
+        icon: "storefront",
+        title: "Web y e-commerce que venden",
+        forText: "Empresas que necesitan una web rápida, medible y lista para escalar campañas.",
+        includesText: "Next.js o Astro, CMS headless, pagos (Webpay, Stripe, MercadoPago), SEO técnico y analítica.",
+        outcomeText: "Sitios que cargan en menos de 2 s y convierten visitas en clientes.",
+        cta: "Quiero vender más",
+      },
+      {
+        icon: "rocket_launch",
+        title: "MVPs y apps en semanas, no trimestres",
+        forText: "Founders y equipos que necesitan validar con usuarios reales.",
+        includesText: "Alcance en 1 semana, React Native/Expo o Next.js, auth, pagos, panel admin y despliegue.",
+        outcomeText: "Producto en producción en 6–10 semanas.",
+        cta: "Quiero lanzar mi MVP",
+      },
+      {
+        icon: "speed",
+        title: "Auditoría y optimización de rendimiento",
+        forText: "Productos que ya venden pero responden lento, cuestan caro o no escalan.",
+        includesText: "Revisión de arquitectura, cuellos de botella, costos cloud, CI/CD y plan de acción priorizado.",
+        outcomeText: "Caso real: generación de reportes de 24 horas a 25 minutos.",
+        cta: "Quiero optimizar mi producto",
+      },
+    ],
+    footnote: "¿No encajas en ninguna? Escríbeme y te digo si puedo ayudarte o a quién derivarte.",
+  },
+  results: {
+    title: "Resultados que se pueden medir.",
+    subtitle: "Casos reales, no promesas de portafolio.",
+    items: [
+      {
+        tag: "OPTIMIZACIÓN · U-ZAVE",
+        title: "De 24 horas a 25 minutos",
+        description: "La generación de documentos era un cuello de botella diario: 24 horas de espera y equipos bloqueados. Rediseñé el pipeline, automaticé el procesamiento y lo llevé a 25 minutos.",
+        metrics: ["98% menos tiempo", "25 min por lote", "0 esperas operativas"],
+      },
+      {
+        tag: "LOGÍSTICA · KIPGO",
+        title: "MVP logístico de punta a punta",
+        description: "Plataforma de almacenamiento de equipaje y logística. App móvil multiplataforma y backend en producción sobre GCP.",
+        metrics: ["iOS + Android", "1 codebase", "Backend NestJS"],
+      },
+      {
+        tag: "EDTECH · BANDAMI",
+        title: "IA que acorta el camino al IELTS",
+        description: "Plataforma de preparación IELTS con práctica personalizada y retroalimentación en tiempo real.",
+        metrics: ["Feedback en tiempo real", "Rutas adaptativas", "Next.js + Python"],
+      },
+    ],
+  },
+  testimonials: {
+    title: "Lo que dicen los clientes",
+    subtitle: "Palabras reales de equipos con los que he trabajado.",
+    items: [] as { quote: string; name: string; role: string }[],
+  },
+  booking: {
+    title: "Hablemos de tu próximo movimiento.",
+    description: "Agenda una Discovery Call de 30 minutos. Revisamos tu objetivo, el estado actual y el camino más corto a un resultado real.",
+    steps: [
+      "Cuéntame el contexto (3 min).",
+      "Revisamos alcance y riesgos (15 min).",
+      "Defines si avanzamos (10 min).",
+    ],
+    filterNote: "Para aprovechar la llamada, te haré 4 preguntas antes de agendar: servicio, objetivo, plazo y rango de presupuesto.",
+    cta: "Elegir horario →",
+    fallback: "Si el calendario no carga, agenda aquí.",
+    micro: "No vendo horas. Si no soy la persona indicada, te lo digo y te oriento.",
+    emailPrompt: "¿Prefieres escribir?",
+  },
+  floatingCta: {
+    label: "Agenda 30 min · 2 cupos",
   },
   experience: {
-    title: "Trayectoria Profesional",
+    title: "Sobre mí",
+    subtitle: "7+ años construyendo productos para logística, minería, sostenibilidad y edtech. Trabajo como socio técnico: entiendo el negocio antes de escribir código.",
     items: [
       {
         period: "2024 — PRESENTE",
@@ -109,6 +205,6 @@ export const es = {
     contactInfo: "+56 9 65518164 | fjeldesr@gmail.com | Chile",
   },
   footer: {
-    copyright: "© 2024 FELIPE JELDES. TODOS LOS DERECHOS RESERVADOS.",
+    copyright: "© 2026 FELIPE JELDES. TODOS LOS DERECHOS RESERVADOS.",
   },
 };

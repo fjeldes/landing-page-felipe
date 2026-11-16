@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = t(locale);
+const results = text.results;
+---
+
+<section class="py-stack-xl bg-surface-container-lowest/50" id="results">
+  <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="max-w-2xl mb-stack-lg">
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">{results.title}</h2>
+      <p class="text-on-surface-variant font-body-lg text-body-lg mt-stack-sm">{results.subtitle}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      {results.items.map((item, i) => (
+        <article class:list={['glass-card rounded-3xl p-stack-md flex flex-col gap-stack-sm', i === 0 ? 'border-primary/40' : 'border-white/5']}>
+          <span class:list={['px-3 py-1 w-fit rounded-full text-[10px] font-bold border', i === 0 ? 'bg-primary/20 text-primary border-primary/30' : 'bg-secondary/10 text-secondary border-secondary/20']}>{item.tag}</span>
+          <h3 class:list={['font-headline-md text-headline-md', i === 0 ? 'text-primary' : '']}>{item.title}</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant flex-1">{item.description}</p>
+          <ul class="grid grid-cols-1 gap-2 pt-stack-sm border-t border-white/5">
+            {item.metrics.map(metric => (
+              <li class="flex items-center gap-2 font-label-md text-label-md">
+                <span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+                {metric}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

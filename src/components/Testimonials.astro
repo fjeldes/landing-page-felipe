@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const testimonials = t(locale).testimonials;
+---
+
+{testimonials.items.length > 0 && (
+  <section class="py-stack-xl px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="testimonials">
+    <div class="text-center mb-stack-lg">
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">{testimonials.title}</h2>
+      <p class="text-on-surface-variant font-body-md text-body-md mt-stack-sm">{testimonials.subtitle}</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      {testimonials.items.map(item => (
+        <figure class="glass-card rounded-3xl p-stack-md flex flex-col gap-stack-sm">
+          <span class="material-symbols-outlined text-primary text-[32px]">format_quote</span>
+          <blockquote class="font-body-md text-body-md text-on-surface-variant flex-1">{item.quote}</blockquote>
+          <figcaption class="pt-stack-sm border-t border-white/5">
+            <p class="font-label-md text-label-md">{item.name}</p>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">{item.role}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

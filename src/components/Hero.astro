@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
+import BookCallButton from './ui/BookCallButton.astro';
 
 export interface Props {
   locale: Locale;
@@ -18,15 +19,19 @@ const hero = text.hero;
     <div class="flex-1 space-y-stack-md order-2 md:order-1">
       <span class="px-stack-sm py-2 rounded-full border border-primary/30 bg-primary/10 text-primary font-label-md text-label-md inline-block">{hero.badge}</span>
       <h1 class="font-display-xl-mobile text-display-xl-mobile md:font-display-xl md:text-display-xl tracking-tight">
-        {hero.greeting} <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{hero.name}</span>
+        {hero.headline} <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{hero.headlineHighlight}</span>
       </h1>
       <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
         {hero.description}
       </p>
-      <div class="flex gap-stack-sm pt-base">
-        <a class="px-stack-lg py-4 bg-gradient-to-r from-primary to-secondary text-on-primary rounded-lg font-label-md text-label-md hover:shadow-[0_0_20px_rgba(208,188,255,0.4)] transition-all active:scale-95" href="#contact">{hero.reachOut}</a>
-        <a class="px-stack-lg py-4 border border-outline/30 rounded-lg font-label-md text-label-md hover:bg-white/5 transition-all" href="#projects">{hero.viewWork}</a>
+      <div class="flex flex-col sm:flex-row gap-stack-sm pt-base">
+        <BookCallButton label={hero.primaryCta} />
+        <a class="inline-flex items-center justify-center gap-2 px-stack-lg py-4 border border-outline/30 rounded-lg font-label-md text-label-md hover:bg-white/5 transition-all" href="#results">
+          {hero.secondaryCta}
+          <span class="material-symbols-outlined text-[20px]">south</span>
+        </a>
       </div>
+      <p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">{hero.micro}</p>
     </div>
     <div class="flex-1 order-1 md:order-2 w-full max-w-[400px] md:max-w-full">
       <div class="relative glass-card aspect-square rounded-3xl overflow-hidden group">
