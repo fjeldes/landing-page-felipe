@@ -116,6 +116,12 @@ export const en = {
     subtitle: "7+ years building products for logistics, mining, sustainability, and edtech. I work as a technical partner: I understand the business before writing code.",
     items: [
       {
+        period: "AUG 2026 — PRESENT",
+        role: "Full Stack Developer and Analyst",
+        company: "Konexa · Banco Itaú / IBM Project",
+        description: "I contribute to requirements analysis, technical design, and implementation for banking software. I built bulk file ingestion workflows with Amazon S3, SQS, and Lambda, and worked with PostgreSQL, Kafka integrations, and service monitoring in CloudWatch.",
+      },
+      {
         period: "DEC 2024 — MAY 2026",
         role: "Senior Software Consultant",
         company: "PartnerH — Santiago, Chile",

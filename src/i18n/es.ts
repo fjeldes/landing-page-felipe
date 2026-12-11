@@ -116,6 +116,12 @@ export const es = {
     subtitle: "7+ años construyendo productos para logística, minería, sostenibilidad y edtech. Trabajo como socio técnico: entiendo el negocio antes de escribir código.",
     items: [
       {
+        period: "AGO 2026 — PRESENTE",
+        role: "Desarrollador Full Stack y Analista",
+        company: "Konexa · Proyecto Banco Itaú / IBM",
+        description: "Participo en el análisis de requerimientos, el diseño técnico y la implementación de soluciones bancarias. Implementé flujos de carga masiva con Amazon S3, SQS y Lambda. También trabajé con PostgreSQL, integraciones con Kafka y monitoreo de servicios con CloudWatch.",
+      },
+      {
         period: "DIC 2024 — MAY 2026",
         role: "Consultor Senior de Software",
         company: "PartnerH — Santiago, Chile",
