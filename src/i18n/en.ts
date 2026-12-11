@@ -116,7 +116,7 @@ export const en = {
     subtitle: "7+ years building products for logistics, mining, sustainability, and edtech. I work as a technical partner: I understand the business before writing code.",
     items: [
       {
-        period: "2024 — PRESENT",
+        period: "DEC 2024 — MAY 2026",
         role: "Senior Software Consultant",
         company: "PartnerH — Santiago, Chile",
         description: "Engineered a modular corporate portal using Next.js under a scalable multi-tenant architecture. Overhauled UI/UX of a mining recruitment portal with SSR and advanced SEO. Built high-performance backend endpoints with Node.js and REST APIs.",

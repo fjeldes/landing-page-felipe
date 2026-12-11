@@ -116,7 +116,7 @@ export const es = {
     subtitle: "7+ años construyendo productos para logística, minería, sostenibilidad y edtech. Trabajo como socio técnico: entiendo el negocio antes de escribir código.",
     items: [
       {
-        period: "2024 — PRESENTE",
+        period: "DIC 2024 — MAY 2026",
         role: "Consultor Senior de Software",
         company: "PartnerH — Santiago, Chile",
         description: "Desarrollé un portal corporativo modular con Next.js bajo una arquitectura multi-tenant escalable. Rediseñé el UI/UX de un portal de reclutamiento minero con SSR y SEO avanzado. Construí endpoints backend de alto rendimiento con Node.js y APIs REST.",
